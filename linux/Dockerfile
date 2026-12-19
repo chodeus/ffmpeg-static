@@ -11,7 +11,7 @@
 
 # Pinned by digest (multi-arch manifest) so a moved 'alpine:3.21' tag can't
 # inject anything. Renovate keeps the digest current.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 # Pinned upstream versions.
 ARG FFMPEG_TAG=n8.1.2
@@ -111,7 +111,7 @@ RUN git clone --depth 1 --branch "${FFMPEG_TAG}" https://github.com/FFmpeg/FFmpe
 
 # --- Self-test on a CLEAN Alpine (musl, no build deps): proves the binary is
 #     fully static and actually runs with nothing else installed. ---
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS test
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS test
 # The digest-pinned base lags Alpine's package fixes, and mirror.yml gates the
 # release on a scan of this image. Test stage only — nothing here ships.
 RUN apk upgrade --no-cache
